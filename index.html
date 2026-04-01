@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Great Barber - Premium Grooming</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(160deg, #c8c8c8 0%, #e8e8e8 40%, #d0d0d0 70%, #b8b8b8 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Metallic Text Effect */
+        .metallic-text {
+            background: linear-gradient(90deg, #7d7d7d 0%, #ffffff 25%, #9e9e9e 50%, #ffffff 75%, #7d7d7d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(180deg, #c0c0c0 0%, #e8e8e8 20%, #ffffff 45%, #f0f0f0 55%, #ffffff 65%, #e0e0e0 85%, #b0b0b0 100%);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.25), inset 0 2px 0 rgba(255,255,255,0.9), inset 0 -2px 0 rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 2px solid #a0a0a0;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .header h1 {
+            font-size: 32px;
+            letter-spacing: 4px;
+            color: #1a1a1a;
+            position: relative;
+            z-index: 1;
+            text-transform: uppercase;
+        }
+
+        .header p {
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: #4a4a4a;
+            margin-top: 5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .owner-credit {
+            text-align: center;
+            padding: 6px 10px 2px 10px;
+            background: linear-gradient(90deg, #bebebe 0%, #d8d8d8 50%, #a8a8a8 100%);
+            color: #1a1a1a;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .developer-credit {
+            text-align: center;
+            padding: 2px 10px 8px 10px;
+            background: linear-gradient(90deg, #bebebe 0%, #d8d8d8 50%, #a8a8a8 100%);
+            color: #1a1a1a;
+            font-size: 9px;
+            letter-spacing: 2px;
+            opacity: 0.4;
+        }
+
+        /* Container */
+        .container {
+            max-width: 450px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        /* Card with Floating Animation */
+        .card {
+            background: linear-gradient(160deg, #b8b8b8 0%, #d8d8d8 15%, #f5f5f5 40%, #ffffff 55%, #f0f0f0 70%, #d0d0d0 88%, #a8a8a8 100%);
+            border: 2px solid #a0a0a0;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3), inset 0 2px 0 rgba(255,255,255,0.9), inset 0 -2px 0 rgba(0,0,0,0.1);
+            animation: float 3s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(135deg, #bebebe 0%, #ffffff 50%, #a8a8a8 100%);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #1a1a1a;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #7d7d7d 0%, #9e9e9e 100%);
+            color: #ffffff;
+        }
+
+        /* Input Fields */
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            color: #333333;
+            margin-bottom: 8px;
+            font-size: 14px;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #a0a0a0;
+            border-radius: 10px;
+            background: linear-gradient(180deg, #d8d8d8 0%, #f0f0f0 30%, #ffffff 60%, #ebebeb 100%);
+            color: #1a1a1a;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.12);
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #888888;
+            background: linear-gradient(180deg, #e8e8e8 0%, #f8f8f8 30%, #ffffff 60%, #f5f5f5 100%);
+            box-shadow: 0 0 12px rgba(150,150,150,0.4), inset 0 2px 4px rgba(0,0,0,0.08);
+        }
+
+        /* Service Cards */
+        .service-card {
+            background: linear-gradient(135deg, #c8c8c8 0%, #e8e8e8 40%, #f8f8f8 60%, #d8d8d8 100%);
+            border: 2px solid #a8a8a8;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.8);
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+            transition: left 0.5s;
+            pointer-events: none;
+        }
+
+        .service-card:hover::after {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateX(10px);
+            border-color: #888888;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.9);
+        }
+
+        .service-card.selected {
+            border: 2px solid #606060;
+            background: linear-gradient(135deg, #d8d8d8 0%, #f5f5f5 40%, #ffffff 60%, #e8e8e8 100%);
+            box-shadow: 0 0 18px rgba(100,100,100,0.4), inset 0 1px 0 rgba(255,255,255,1);
+        }
+
+        .service-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+        }
+
+        .service-price {
+            font-size: 24px;
+            background: linear-gradient(90deg, #7d7d7d 0%, #ffffff 50%, #7d7d7d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+        }
+
+        /* Token Display */
+        .token-display {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #bebebe 0%, #ffffff 50%, #a8a8a8 100%);
+            border-radius: 20px;
+            margin: 20px 0;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .token-number {
+            font-size: 72px;
+            font-weight: bold;
+            color: #1a1a1a;
+            line-height: 1;
+        }
+
+        .token-label {
+            font-size: 14px;
+            color: #4a4a4a;
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+
+        /* Time Slots */
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .time-slot {
+            background: linear-gradient(135deg, #c8c8c8 0%, #e8e8e8 50%, #d0d0d0 100%);
+            border: 2px solid #a8a8a8;
+            padding: 15px 10px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #1a1a1a;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.8);
+        }
+
+        .time-slot:hover {
+            background: linear-gradient(135deg, #d8d8d8 0%, #f5f5f5 50%, #e0e0e0 100%);
+            color: #1a1a1a;
+            transform: scale(1.05);
+            border-color: #808080;
+        }
+
+        .time-slot.selected {
+            background: linear-gradient(135deg, #e8e8e8 0%, #ffffff 50%, #d8d8d8 100%);
+            color: #1a1a1a;
+            border: 2px solid #606060;
+            box-shadow: 0 0 14px rgba(100,100,100,0.4);
+        }
+
+        .time-slot.booked {
+            background: #c0c0c0;
+            color: #888888;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        /* Status Bar */
+        .status-bar {
+            background: linear-gradient(90deg, #bebebe 0%, #ffffff 50%, #a8a8a8 100%);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            color: #1a1a1a;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .current-token {
+            font-size: 36px;
+            color: #1a1a1a;
+            margin: 10px 0;
+        }
+
+        /* Barber Control Panel */
+        .control-panel {
+            background: linear-gradient(135deg, #c8c8c8 0%, #e8e8e8 50%, #d0d0d0 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border: 2px solid #a0a0a0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.8);
+        }
+
+        .barber-list {
+            margin-top: 20px;
+        }
+
+        .barber-item {
+            background: linear-gradient(135deg, #d0d0d0 0%, #eeeeee 50%, #d8d8d8 100%);
+            border: 1px solid #b0b0b0;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+
+        .barber-name {
+            color: #1a1a1a;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .remove-btn {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .remove-btn:hover {
+            background: #b71c1c;
+            transform: scale(1.05);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px;
+            background: linear-gradient(135deg, #b8b8b8 0%, #d8d8d8 50%, #c8c8c8 100%);
+            border: 2px solid #a0a0a0;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #4a4a4a;
+            font-weight: 600;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #d8d8d8 0%, #ffffff 50%, #e0e0e0 100%);
+            color: #1a1a1a;
+            font-weight: bold;
+            border-color: #808080;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,1);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #ffffff;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #bebebe 0%, #ffffff 100%);
+            color: #1a1a1a;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Mobile Responsive Fixes */
+        @media (max-width: 480px) {
+            .container {
+                max-width: 100%;
+                padding: 0 10px;
+                margin: 10px auto;
+            }
+
+            .header h1 {
+                font-size: 22px;
+                letter-spacing: 2px;
+            }
+
+            .header p {
+                font-size: 10px;
+                letter-spacing: 1px;
+            }
+
+            .header {
+                padding: 15px 10px;
+            }
+
+            .card {
+                padding: 18px;
+                border-radius: 15px;
+            }
+
+            .btn {
+                padding: 13px 20px;
+                font-size: 14px;
+                letter-spacing: 1px;
+            }
+
+            .token-number {
+                font-size: 52px;
+            }
+
+            .time-slots {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+
+            .time-slot {
+                padding: 12px 6px;
+                font-size: 12px;
+            }
+
+            .tabs {
+                gap: 8px;
+            }
+
+            .tab {
+                padding: 12px 8px;
+                font-size: 13px;
+            }
+
+            .service-name {
+                font-size: 15px;
+            }
+
+            .service-price {
+                font-size: 20px;
+            }
+
+            .notification {
+                right: 10px;
+                left: 10px;
+                top: 10px;
+                text-align: center;
+                font-size: 13px;
+            }
+
+            .input-group input,
+            .input-group select {
+                font-size: 14px;
+                padding: 12px;
+            }
+
+            .barber-item {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+        }
+
+        /* Scissors Animation */
+        .scissors-icon {
+            width: 60px;
+            height: 60px;
+            margin: 20px auto;
+            position: relative;
+        }
+
+        .scissors-icon svg {
+            width: 100%;
+            height: 100%;
+            animation: scissorsCut 2s ease-in-out infinite;
+        }
+
+        @keyframes scissorsCut {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(10deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1 class="metallic-text">GREAT BARBER</h1>
+        <p>PREMIUM GROOMING EXPERIENCE</p>
+    </div>
+
+    <div class="owner-credit">
+        Shayoon
+    </div>
+
+    <div class="container">
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <div class="tab active" onclick="showSection('customer')">Customer</div>
+            <div class="tab" onclick="showSection('barber')">Barber Panel</div>
+        </div>
+
+        <!-- Customer Section -->
+        <div id="customerSection">
+            <!-- Welcome Screen -->
+            <div id="welcomeScreen" class="card">
+                <div class="scissors-icon">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="silverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#bebebe"/>
+                                <stop offset="50%" style="stop-color:#ffffff"/>
+                                <stop offset="100%" style="stop-color:#a8a8a8"/>
+                            </linearGradient>
+                        </defs>
+                        <line x1="30" y1="20" x2="55" y2="50" stroke="url(#silverGrad)" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="30" y1="80" x2="55" y2="50" stroke="url(#silverGrad)" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="30" cy="20" r="12" fill="url(#silverGrad)" stroke="#1a1a1a" stroke-width="2"/>
+                        <circle cx="30" cy="80" r="12" fill="url(#silverGrad)" stroke="#1a1a1a" stroke-width="2"/>
+                        <line x1="55" y1="50" x2="75" y2="50" stroke="url(#silverGrad)" stroke-width="5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h2 style="text-align: center; color: #1a1a1a; margin-bottom: 20px; letter-spacing: 2px;">BOOK YOUR SLOT</h2>
+                
+                <div class="input-group">
+                    <label>Your Name</label>
+                    <input type="text" id="customerName" placeholder="Enter your name">
+                </div>
+
+                <div class="input-group">
+                    <label>Mobile Number</label>
+                    <input type="tel" id="customerPhone" placeholder="03XX-XXXXXXX">
+                </div>
+
+                <button class="btn" onclick="proceedToServices()" style="width: 100%;">
+                    CONTINUE
+                </button>
+            </div>
+
+            <!-- Services Screen -->
+            <div id="servicesScreen" class="card hidden">
+                <h2 style="text-align: center; color: #1a1a1a; margin-bottom: 20px; letter-spacing: 2px;">SELECT SERVICE</h2>
+                
+                <div id="servicesList">
+                    <!-- Services will be loaded here -->
+                </div>
+
+                <button class="btn" onclick="proceedToTimeSlots()" style="width: 100%; margin-top: 20px;">
+                    NEXT
+                </button>
+                <button class="btn btn-secondary" onclick="goBack('welcome')" style="width: 100%; margin-top: 10px;">
+                    BACK
+                </button>
+            </div>
+
+            <!-- Time Slots Screen -->
+            <div id="timeSlotsScreen" class="card hidden">
+                <h2 style="text-align: center; color: #1a1a1a; margin-bottom: 20px; letter-spacing: 2px;">SELECT TIME</h2>
+                
+                <div class="time-slots" id="timeSlotsList">
+                    <!-- Time slots will be loaded here -->
+                </div>
+
+                <button class="btn" onclick="confirmBooking()" style="width: 100%; margin-top: 20px;">
+                    CONFIRM BOOKING
+                </button>
+                <button class="btn btn-secondary" onclick="goBack('services')" style="width: 100%; margin-top: 10px;">
+                    BACK
+                </button>
+            </div>
+
+            <!-- Confirmation Screen -->
+            <div id="confirmationScreen" class="card hidden">
+                <h2 style="text-align: center; color: #1a1a1a; margin-bottom: 20px; letter-spacing: 2px;">BOOKING CONFIRMED</h2>
+                
+                <div class="token-display">
+                    <div class="token-label">YOUR TOKEN NUMBER</div>
+                    <div class="token-number" id="tokenNumber">--</div>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #d8d8d8 0%, #f0f0f0 50%, #d0d0d0 100%); padding: 20px; border-radius: 15px; margin: 20px 0; border: 1px solid #a8a8a8;">
+                    <div style="color: #1a1a1a; margin-bottom: 10px;">
+                        <strong>Name:</strong> <span id="confirmedName">--</span>
+                    </div>
+                    <div style="color: #1a1a1a; margin-bottom: 10px;">
+                        <strong>Service:</strong> <span id="confirmedService">--</span>
+                    </div>
+                    <div style="color: #1a1a1a; margin-bottom: 10px;">
+                        <strong>Time:</strong> <span id="confirmedTime">--</span>
+                    </div>
+                    <div style="color: #1a1a1a;">
+                        <strong>Price:</strong> <span id="confirmedPrice">--</span>
+                    </div>
+                </div>
+
+                <div class="status-bar">
+                    <div style="font-size: 14px;">CURRENT TOKEN</div>
+                    <div class="current-token" id="currentToken">1</div>
+                    <div style="font-size: 12px; margin-top: 10px;">Please wait for your turn</div>
+                </div>
+
+                <button class="btn" onclick="resetBooking()" style="width: 100%; margin-top: 20px;">
+                    BOOK ANOTHER SLOT
+                </button>
+            </div>
+        </div>
+
+        <!-- Barber Panel Section -->
+        <div id="barberSection" class="hidden">
+            <!-- Login -->
+            <div id="barberLogin" class="card">
+                <h2 style="text-align: center; color: #1a1a1a; margin-bottom: 20px; letter-spacing: 2px;">BARBER LOGIN</h2>
+                
+                <div class="input-group">
+                    <label>PIN Code</label>
+                    <input type="password" id="barberPin" placeholder="Enter 4-digit PIN" maxlength="4">
+                </div>
+
+                <button class="btn" onclick="barberLogin()" style="width: 100%;">
+                    LOGIN
+                </button>
+            </div>
+
+            <!-- Barber Dashboard -->
+            <div id="barberDashboard" class="card hidden">
+                <h2 style="text-align: center; color: #1a1a1a; margin-bottom: 20px; letter-spacing: 2px;">CONTROL PANEL</h2>
+                
+                <div class="status-bar">
+                    <div style="font-size: 14px;">CURRENT TOKEN</div>
+                    <div class="current-token" id="barberCurrentToken">1</div>
+                </div>
+
+                <button class="btn" onclick="callNextCustomer()" style="width: 100%; margin-top: 20px;">
+                    CALL NEXT CUSTOMER
+                </button>
+
+                <!-- Services Management -->
+                <div class="control-panel">
+                    <h3 style="color: #1a1a1a; margin-bottom: 15px; letter-spacing: 1px;">MANAGE SERVICES</h3>
+                    
+                    <div class="input-group">
+                        <label>Service Name</label>
+                        <input type="text" id="newServiceName" placeholder="e.g., Haircut">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Price (PKR)</label>
+                        <input type="number" id="newServicePrice" placeholder="e.g., 500">
+                    </div>
+
+                    <button class="btn" onclick="addService()" style="width: 100%; margin-top: 10px;">
+                        ADD SERVICE
+                    </button>
+
+                    <div id="servicesManagementList" style="margin-top: 20px;">
+                        <!-- Services list will appear here -->
+                    </div>
+                </div>
+
+                <!-- Barbers Management -->
+                <div class="control-panel">
+                    <h3 style="color: #1a1a1a; margin-bottom: 15px; letter-spacing: 1px;">MANAGE BARBERS</h3>
+                    
+                    <div class="input-group">
+                        <label>Barber Name</label>
+                        <input type="text" id="newBarberName" placeholder="Enter barber name">
+                    </div>
+
+                    <button class="btn" onclick="addBarber()" style="width: 100%; margin-top: 10px;">
+                        ADD BARBER
+                    </button>
+
+                    <div class="barber-list" id="barbersList">
+                        <!-- Barbers list will appear here -->
+                    </div>
+                </div>
+
+                <!-- Appointments List -->
+                <div class="control-panel">
+                    <h3 style="color: #1a1a1a; margin-bottom: 15px; letter-spacing: 1px;">TODAY'S APPOINTMENTS</h3>
+                    <div id="appointmentsList">
+                        <!-- Appointments will appear here -->
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary" onclick="barberLogout()" style="width: 100%; margin-top: 20px;">
+                    LOGOUT
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align:center; padding: 10px 0 6px 0; background: linear-gradient(90deg, #bebebe 0%, #d8d8d8 50%, #a8a8a8 100%); opacity: 0.45; font-size: 9px; letter-spacing: 2px; color: #1a1a1a; text-transform: uppercase;">
+        Developed by Shaloom Rafiq
+    </div>
+
+    <script>
+        var selectedServiceId = null;
+        var selectedTime = null;
+        var customerName = '';
+        var customerPhone = '';
+
+        // Initialize app data
+        let appData = {
+            customer: {
+                name: '',
+                phone: '',
+                selectedService: null,
+                selectedTime: null,
+                token: null
+            },
+            services: [
+                { id: 1, name: 'Classic Haircut', price: 500 },
+                { id: 2, name: 'Beard Trimming', price: 300 },
+                { id: 3, name: 'Hair + Beard Combo', price: 700 },
+                { id: 4, name: 'Kids Haircut', price: 400 }
+            ],
+            barbers: [
+                { id: 1, name: 'Shayoon (Owner)' },
+                { id: 2, name: 'Master Ali' }
+            ],
+            timeSlots: [
+                '09:00 AM', '09:30 AM', '10:00 AM', '10:30 AM',
+                '11:00 AM', '11:30 AM', '12:00 PM', '12:30 PM',
+                '01:00 PM', '01:30 PM', '02:00 PM', '02:30 PM',
+                '03:00 PM', '03:30 PM', '04:00 PM', '04:30 PM',
+                '05:00 PM', '05:30 PM', '06:00 PM', '06:30 PM',
+                '07:00 PM', '07:30 PM', '08:00 PM'
+            ],
+            appointments: [],
+            currentToken: 1,
+            barberPin: '1234'
+        };
+
+        // Load data from localStorage
+        function loadData() {
+            var saved = localStorage.getItem('greatBarberData');
+            if (saved) {
+                try {
+                    var parsed = JSON.parse(saved);
+                    if (parsed.services) appData.services = parsed.services;
+                    if (parsed.barbers) appData.barbers = parsed.barbers;
+                    if (parsed.appointments) appData.appointments = parsed.appointments;
+                    if (parsed.currentToken) appData.currentToken = parsed.currentToken;
+                    if (parsed.barberPin) appData.barberPin = parsed.barberPin;
+                } catch(e) {}
+            }
+            var savedCustomer = localStorage.getItem('greatBarberCustomer');
+            if (savedCustomer) {
+                try {
+                    var c = JSON.parse(savedCustomer);
+                    document.getElementById('customerName').value = c.name || '';
+                    document.getElementById('customerPhone').value = c.phone || '';
+                } catch(e) {}
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('greatBarberData', JSON.stringify(appData));
+        }
+
+        function showNotification(message) {
+            var notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            setTimeout(function() { notification.remove(); }, 3000);
+        }
+
+        function showSection(section) {
+            var tabs = document.querySelectorAll('.tab');
+            for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+            event.target.classList.add('active');
+            document.getElementById('customerSection').classList.add('hidden');
+            document.getElementById('barberSection').classList.add('hidden');
+            if (section === 'customer') {
+                document.getElementById('customerSection').classList.remove('hidden');
+            } else {
+                document.getElementById('barberSection').classList.remove('hidden');
+            }
+        }
+
+        function proceedToServices() {
+            customerName = document.getElementById('customerName').value.trim();
+            customerPhone = document.getElementById('customerPhone').value.trim();
+            if (!customerName || !customerPhone) {
+                showNotification('Please enter your name and mobile number');
+                return;
+            }
+            localStorage.setItem('greatBarberCustomer', JSON.stringify({ name: customerName, phone: customerPhone }));
+            selectedServiceId = null;
+            selectedTime = null;
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('servicesScreen').classList.remove('hidden');
+            loadServices();
+        }
+
+        function loadServices() {
+            var list = document.getElementById('servicesList');
+            list.innerHTML = '';
+            for (var i = 0; i < appData.services.length; i++) {
+                (function(svc) {
+                    var div = document.createElement('div');
+                    div.className = 'service-card';
+                    div.innerHTML = '<div class="service-name">' + svc.name + '</div><div class="service-price">PKR ' + svc.price + '</div>';
+                    div.onclick = function() {
+                        selectedServiceId = svc.id;
+                        var all = document.querySelectorAll('.service-card');
+                        for (var j = 0; j < all.length; j++) all[j].classList.remove('selected');
+                        this.classList.add('selected');
+                    };
+                    list.appendChild(div);
+                })(appData.services[i]);
+            }
+        }
+
+        function proceedToTimeSlots() {
+            if (!selectedServiceId) {
+                showNotification('Please select a service first');
+                return;
+            }
+            selectedTime = null;
+            document.getElementById('servicesScreen').classList.add('hidden');
+            document.getElementById('timeSlotsScreen').classList.remove('hidden');
+            loadTimeSlots();
+        }
+
+        function loadTimeSlots() {
+            var list = document.getElementById('timeSlotsList');
+            list.innerHTML = '';
+            for (var i = 0; i < appData.timeSlots.length; i++) {
+                (function(time) {
+                    var booked = false;
+                    for (var k = 0; k < appData.appointments.length; k++) {
+                        if (appData.appointments[k].time === time) { booked = true; break; }
+                    }
+                    var div = document.createElement('div');
+                    div.className = booked ? 'time-slot booked' : 'time-slot';
+                    div.textContent = time;
+                    if (!booked) {
+                        div.onclick = function() {
+                            selectedTime = time;
+                            var all = document.querySelectorAll('.time-slot');
+                            for (var j = 0; j < all.length; j++) all[j].classList.remove('selected');
+                            this.classList.add('selected');
+                        };
+                    }
+                    list.appendChild(div);
+                })(appData.timeSlots[i]);
+            }
+        }
+
+        function confirmBooking() {
+            if (!selectedTime) {
+                showNotification('Please select a time slot');
+                return;
+            }
+            var service = null;
+            for (var i = 0; i < appData.services.length; i++) {
+                if (appData.services[i].id === selectedServiceId) { service = appData.services[i]; break; }
+            }
+            if (!service) { showNotification('Error: service not found'); return; }
+            var token = appData.appointments.length + 1;
+            appData.appointments.push({
+                token: token,
+                name: customerName,
+                phone: customerPhone,
+                service: service.name,
+                price: service.price,
+                time: selectedTime,
+                status: 'pending'
+            });
+            saveData();
+            document.getElementById('timeSlotsScreen').classList.add('hidden');
+            document.getElementById('confirmationScreen').classList.remove('hidden');
+            document.getElementById('tokenNumber').textContent = token;
+            document.getElementById('confirmedName').textContent = customerName;
+            document.getElementById('confirmedService').textContent = service.name;
+            document.getElementById('confirmedTime').textContent = selectedTime;
+            document.getElementById('confirmedPrice').textContent = 'PKR ' + service.price;
+            document.getElementById('currentToken').textContent = appData.currentToken;
+            showNotification('Booking confirmed! Token #' + token);
+        }
+
+        function goBack(screen) {
+            if (screen === 'welcome') {
+                document.getElementById('servicesScreen').classList.add('hidden');
+                document.getElementById('welcomeScreen').classList.remove('hidden');
+            } else if (screen === 'services') {
+                document.getElementById('timeSlotsScreen').classList.add('hidden');
+                document.getElementById('servicesScreen').classList.remove('hidden');
+            }
+        }
+
+        function resetBooking() {
+            selectedServiceId = null;
+            selectedTime = null;
+            document.getElementById('confirmationScreen').classList.add('hidden');
+            document.getElementById('welcomeScreen').classList.remove('hidden');
+        }
+
+        function barberLogin() {
+            var pin = document.getElementById('barberPin').value;
+            if (pin === appData.barberPin) {
+                document.getElementById('barberLogin').classList.add('hidden');
+                document.getElementById('barberDashboard').classList.remove('hidden');
+                updateBarberDashboard();
+                showNotification('Login successful');
+            } else {
+                showNotification('Invalid PIN');
+            }
+        }
+
+        function barberLogout() {
+            document.getElementById('barberDashboard').classList.add('hidden');
+            document.getElementById('barberLogin').classList.remove('hidden');
+            document.getElementById('barberPin').value = '';
+        }
+
+        function updateBarberDashboard() {
+            document.getElementById('barberCurrentToken').textContent = appData.currentToken;
+            var sml = document.getElementById('servicesManagementList');
+            sml.innerHTML = '';
+            for (var i = 0; i < appData.services.length; i++) {
+                (function(svc) {
+                    var div = document.createElement('div');
+                    div.className = 'barber-item';
+                    div.innerHTML = '<div><div class="barber-name">' + svc.name + '</div><div style="color:#555;font-size:14px;">PKR ' + svc.price + '</div></div><button class="remove-btn" onclick="removeService(' + svc.id + ')">Remove</button>';
+                    sml.appendChild(div);
+                })(appData.services[i]);
+            }
+            var bl = document.getElementById('barbersList');
+            bl.innerHTML = '';
+            for (var j = 0; j < appData.barbers.length; j++) {
+                (function(barber) {
+                    var div = document.createElement('div');
+                    div.className = 'barber-item';
+                    div.innerHTML = '<div class="barber-name">' + barber.name + '</div>' + (barber.id !== 1 ? '<button class="remove-btn" onclick="removeBarber(' + barber.id + ')">Remove</button>' : '');
+                    bl.appendChild(div);
+                })(appData.barbers[j]);
+            }
+            var al = document.getElementById('appointmentsList');
+            al.innerHTML = '';
+            if (appData.appointments.length === 0) {
+                al.innerHTML = '<div style="color:#666;text-align:center;padding:20px;">No appointments yet</div>';
+            } else {
+                for (var k = 0; k < appData.appointments.length; k++) {
+                    (function(apt) {
+                        var div = document.createElement('div');
+                        div.className = 'barber-item';
+                        div.style.flexDirection = 'column';
+                        div.style.alignItems = 'flex-start';
+                        div.innerHTML = '<div style="display:flex;justify-content:space-between;width:100%;margin-bottom:8px;"><div class="barber-name">Token #' + apt.token + '</div><div style="color:' + (apt.status === 'completed' ? '#2e7d32' : '#e65100') + ';">' + (apt.status === 'completed' ? 'Completed' : 'Pending') + '</div></div><div style="color:#555;font-size:13px;">' + apt.name + ' • ' + apt.phone + '<br>' + apt.service + ' • ' + apt.time + ' • PKR ' + apt.price + '</div>';
+                        al.appendChild(div);
+                    })(appData.appointments[k]);
+                }
+            }
+        }
+
+        function callNextCustomer() {
+            if (appData.currentToken <= appData.appointments.length) {
+                for (var i = 0; i < appData.appointments.length; i++) {
+                    if (appData.appointments[i].token === appData.currentToken) {
+                        appData.appointments[i].status = 'completed'; break;
+                    }
+                }
+                appData.currentToken++;
+                saveData();
+                updateBarberDashboard();
+                var ct = document.getElementById('currentToken');
+                if (ct) ct.textContent = appData.currentToken;
+                showNotification('Called token #' + (appData.currentToken - 1));
+            } else {
+                showNotification('No more appointments');
+            }
+        }
+
+        function addService() {
+            var name = document.getElementById('newServiceName').value.trim();
+            var price = parseInt(document.getElementById('newServicePrice').value);
+            if (!name || !price) { showNotification('Please enter service name and price'); return; }
+            var newId = 1;
+            for (var i = 0; i < appData.services.length; i++) {
+                if (appData.services[i].id >= newId) newId = appData.services[i].id + 1;
+            }
+            appData.services.push({ id: newId, name: name, price: price });
+            document.getElementById('newServiceName').value = '';
+            document.getElementById('newServicePrice').value = '';
+            saveData(); updateBarberDashboard(); showNotification('Service added');
+        }
+
+        function removeService(id) {
+            var newList = [];
+            for (var i = 0; i < appData.services.length; i++) {
+                if (appData.services[i].id !== id) newList.push(appData.services[i]);
+            }
+            appData.services = newList;
+            saveData(); updateBarberDashboard(); showNotification('Service removed');
+        }
+
+        function addBarber() {
+            var name = document.getElementById('newBarberName').value.trim();
+            if (!name) { showNotification('Please enter barber name'); return; }
+            var newId = 1;
+            for (var i = 0; i < appData.barbers.length; i++) {
+                if (appData.barbers[i].id >= newId) newId = appData.barbers[i].id + 1;
+            }
+            appData.barbers.push({ id: newId, name: name });
+            document.getElementById('newBarberName').value = '';
+            saveData(); updateBarberDashboard(); showNotification('Barber added');
+        }
+
+        function removeBarber(id) {
+            var newList = [];
+            for (var i = 0; i < appData.barbers.length; i++) {
+                if (appData.barbers[i].id !== id) newList.push(appData.barbers[i]);
+            }
+            appData.barbers = newList;
+            saveData(); updateBarberDashboard(); showNotification('Barber removed');
+        }
+
+        window.onload = function() { loadData(); };
+    </script>
+</body>
+</html>
